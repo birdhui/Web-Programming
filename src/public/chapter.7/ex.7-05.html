@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <title>Date 객체로 현재 시간 알아내기</title>
+</head>
+
+<body class="main">
+  <h3>Date 객체로 현재 시간 알아내기</h3>
+  <hr/>
+  <script>
+    let now = new Date();
+    document.write("현재 시간 : " + now.toUTCString() + "<br><hr>");
+    document.write("현재 시간 : " + now.getFullYear() + "년도<br>");
+    document.write("현재 시간 : " + now.getDate() + "일<br>");
+    document.write("현재 시간 : " + now.getMonth() + "월<br>");
+    document.write("현재 시간 : " + now.getHours() + "시<br>");
+    document.write("현재 시간 : " + now.getMinutes() + "분<br>");
+    document.write("현재 시간 : " + now.getSeconds() + "초<br>");
+    document.write("현재 시간 : " + now.getMilliseconds() + "밀리초<br>");
+    
+    let next = new Date(2025, 2, 8, 12, 12, 12);
+    document.write("<br>" + "next.toLocalString() :" + next.toLocaleString() + "<br>");
+
+  </script>
+</body>
+
+</html>

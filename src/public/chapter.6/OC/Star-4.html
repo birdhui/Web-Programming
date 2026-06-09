@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>사용자 설정 별 출력</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: sans-serif;
+      background-color: #fefefe;
+    }
+    .star-line {
+      font-size: 24px;
+      color: black;
+      transition: 0.3s;
+    }
+    .star-line:hover {
+      color: crimson;
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+  <h3>별 출력 설정</h3>
+  <form onsubmit="drawStars(event)">
+    개수: <input type="number" id="count" min="1"><br><br>
+    문자 선택:
+    <select id="char">
+      <option value="*">*</option>
+      <option value="#">#</option>
+      <option value="★">★</option>
+      <option value="☆">☆</option>
+    </select><br><br>
+    색상 선택: <input type="color" id="color"><br><br>
+    <input type="submit" value="출력">
+  </form>
+  <div id="output"></div>
+
+  <script>
+    function drawStars(event) {
+      event.preventDefault();
+      const count = parseInt(document.getElementById("count").value);
+      const char = document.getElementById("char").value;
+      const color = document.getElementById("color").value;
+      const output = document.getElementById("output");
+
+      output.innerHTML = "";
+
+      if (isNaN(count) || count < 1) {
+        output.innerHTML = "올바른 개수를 입력하세요.";
+        return;
+      }
+
+      for (let i = 1; i <= count; i++) {
+        const line = document.createElement("div");
+        line.className = "star-line";
+        line.style.color = color;
+        line.innerText = char.repeat(i);
+        output.appendChild(line);
+      }
+    }
+  </script>
+</body>
+</html>

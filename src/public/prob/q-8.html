@@ -1,0 +1,40 @@
+<!-- 
+유형 2: 객체 배열 + 반복문 + 동적 생성 (실습엔 없지만 조합)
+
+문제:
+다음과 같은 객체 배열이 있다고 할 때,
+모든 학생의 이름과 점수를 <ul>로 출력하시오.
+단, 점수가 90점 이상이면 이름 옆에 “(우수)”라고 출력하시오.
+-->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>학생 정보</title>
+  <script>
+    let students = [
+      {name: "철수", score: 95},
+      {name: "영희", score: 82},
+      {name: "민수", score: 100}
+    ];
+
+    function showStudents() {
+      var list = document.getElementById("list");
+      list.innerHTML = "";
+
+      for (var i = 0; i < students.length; i++) {
+        var li = document.createElement("li");
+        var text = students[i].name + " - " + students[i].score + "점";
+        if (students[i].score >= 90)
+          text += " (우수)";
+        li.textContent = text;
+        list.appendChild(li);
+      }
+    }
+  </script>
+</head>
+<body>
+  <h3>학생 성적 목록</h3>
+  <button onclick="showStudents()">출력</button>
+  <ul id="list"></ul>
+</body>
+</html>

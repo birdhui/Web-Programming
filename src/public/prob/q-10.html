@@ -1,0 +1,39 @@
+<!--
+유형 4: form + 조건문 + style 동적 변경
+
+문제:
+이름을 입력하고 제출하면, 입력값이 "admin"일 경우
+배경색을 검정색, 글자색을 흰색으로 변경하고,
+그 외엔 연한 노란 배경으로 바꾸고 "환영합니다, [이름]"을 출력하시오.
+-->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>동적 스타일 변경</title>
+  <script>
+    function greet(event) {
+      event.preventDefault();
+      var name = document.getElementById("username").value;
+      var result = document.getElementById("result");
+
+      if (name === "admin") {
+        document.body.style.backgroundColor = "black";
+        document.body.style.color = "white";
+        result.innerText = "관리자님 어서오세요.";
+      } else {
+        document.body.style.backgroundColor = "lightyellow";
+        document.body.style.color = "black";
+        result.innerText = "환영합니다, " + name;
+      }
+    }
+  </script>
+</head>
+<body>
+  <h3>이름을 입력하세요</h3>
+  <form onsubmit="greet(event)">
+    <input type="text" id="username">
+    <input type="submit" value="확인">
+  </form>
+  <p id="result"></p>
+</body>
+</html>

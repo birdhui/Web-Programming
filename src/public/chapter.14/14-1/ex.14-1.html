@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>그림판 만들기</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>그림판입니다. 그림을 그려보세요</h1>
+        
+        <div class="toolbar">
+            <div class="color-palette">
+                <div class="color-row">
+                    <button class="color-btn" data-color="#800000"></button>
+                    <button class="color-btn" data-color="#FF0000"></button>
+                    <button class="color-btn" data-color="#FFFF00"></button>
+                    <button class="color-btn" data-color="#808000"></button>
+                    <button class="color-btn" data-color="#800080"></button>
+                    <button class="color-btn" data-color="#FF00FF"></button>
+                    <button class="color-btn" data-color="#00FF00"></button>
+                    <button class="color-btn" data-color="#008000"></button>
+                </div>
+                <div class="color-row">
+                    <button class="color-btn" data-color="#00FFFF"></button>
+                    <button class="color-btn" data-color="#0000FF"></button>
+                    <button class="color-btn" data-color="#000080"></button>
+                    <button class="color-btn" data-color="#000000"></button>
+                    <button class="color-btn" data-color="#808080"></button>
+                    <button class="color-btn" data-color="#C0C0C0"></button>
+                    <button class="color-btn" data-color="#FFFFFF"></button>
+                    <button class="color-btn" data-color="#FFA500"></button>
+                </div>
+            </div>
+            
+            <div class="selected-color">
+                <div class="selected-color-display" id="selectedColor"></div>
+                <label>선택된 색</label>
+            </div>
+            
+            <div class="text-input">
+                <input type="text" id="textInput" placeholder="1">
+                <label>선굵기</label>
+            </div>
+            
+            <div class="coordinates">
+                <span>x=<span id="xCoord">0</span></span>
+                <span>y=<span id="yCoord">0</span></span>
+            </div>
+        </div>
+        
+        <div class="canvas-area">
+            <canvas id="drawingCanvas" width="800" height="600"></canvas>
+        </div>
+        
+        <div class="controls">
+            <button id="clearBtn">캔버스 영역</button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

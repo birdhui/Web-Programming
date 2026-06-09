@@ -1,0 +1,46 @@
+<!--
+유형 1: 자바스크립트 조건 + 반복문 + DOM 조작 (실습 X 그대로는 아님)
+문제:
+페이지에 나이를 입력받는 폼을 만들고,
+제출 버튼 클릭 시 다음 조건에 따라 결과를 출력하시오.
+
+나이가 20세 이상이면 "성인입니다"
+
+13~19세이면 "청소년입니다"
+
+그 이하면 "어린이입니다"
+결과는 <p> 태그에 출력되도록 하고, 기존 결과는 매번 초기화한다.
+-->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>나이 분류</title>
+  <script>
+    function classifyAge(event) {
+      event.preventDefault();
+      let age = parseInt(document.getElementById("age").value);
+      let result = document.getElementById("result");
+
+      if (isNaN(age)) {
+        result.innerText = "숫자를 입력하세요.";
+        return;
+      }
+
+      if (age >= 20)
+        result.innerText = "성인입니다.";
+      else if (age >= 13)
+        result.innerText = "청소년입니다.";
+      else
+        result.innerText = "어린이입니다.";
+    }
+  </script>
+</head>
+<body>
+  <h3>나이 입력</h3>
+  <form onsubmit="classifyAge(event)">
+    <input type="text" id="age" placeholder="나이 입력">
+    <input type="submit" value="확인">
+  </form>
+  <p id="result"></p>
+</body>
+</html>

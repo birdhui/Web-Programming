@@ -1,0 +1,50 @@
+<!--
+로그인 폼 + CSS + JS
+로그인 폼 페이지를 작성하시오. 다음 조건을 만족해야 한다.
+아이디와 비밀번호를 입력하는 <form>을 만든다.
+
+로그인 버튼 클릭 시, 아이디가 admin,
+비밀번호가 1234일 경우만 “로그인 성공” 알림 출력.
+
+그 외에는 “아이디 또는 비밀번호 오류” 출력.
+
+CSS를 이용해 폼 요소를 가운데 정렬하고, 입력칸 테두리를 둥글게 꾸민다.
+-->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>로그인 폼</title>
+  <style>
+    body {
+      text-align: center;
+      margin-top: 100px;
+    }
+    input {
+      padding: 10px;
+      margin: 5px;
+      border-radius: 10px;
+    }
+  </style>
+  <script>
+    function login(event) {
+      event.preventDefault();
+      var id = document.getElementById("id").value;
+      var pw = document.getElementById("pw").value;
+
+      if (id === "admin" && pw === "1234") {
+        alert("로그인 성공!");
+      } else {
+        alert("아이디 또는 비밀번호 오류");
+      }
+    }
+  </script>
+</head>
+<body>
+  <h3>로그인</h3>
+  <form onsubmit="login(event)">
+    아이디: <input type="text" id="id"><br>
+    비밀번호: <input type="password" id="pw"><br>
+    <input type="submit" value="로그인">
+  </form>
+</body>
+</html>

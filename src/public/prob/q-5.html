@@ -1,0 +1,60 @@
+<!--
+시맨틱 태그 + CSS 레이아웃
+다음 요구사항을 만족하는 HTML5 문서를 작성하시오.
+<header>, <nav>, <section>, <aside>, <footer>
+태그를 사용하여 기본 레이아웃을 구성한다.
+
+각각의 영역에 구분되는 배경색을 적용한다.
+(예: header는 노란색, nav는 주황색 등)
+
+CSS는 <style> 태그를 사용하며, float을 이용해
+nav, section, aside를 좌-중앙-우로 정렬한다.
+-->
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>시맨틱 레이아웃</title>
+  <style>
+    * { margin: 0; padding: 0; }
+    header, nav, section, aside, footer {
+      padding: 10px;
+      box-sizing: border-box;
+    }
+    header, footer {
+      width: 100%;
+      height: 60px;
+      background: yellow;
+    }
+    nav {
+      float: left;
+      width: 20%;
+      height: 300px;
+      background: orange;
+    }
+    section {
+      float: left;
+      width: 60%;
+      height: 300px;
+      background: lightgreen;
+    }
+    aside {
+      float: left;
+      width: 20%;
+      height: 300px;
+      background: skyblue;
+    }
+    footer {
+      clear: both;
+      background: plum;
+    }
+  </style>
+</head>
+<body>
+  <header>Header</header>
+  <nav>Nav</nav>
+  <section>Section</section>
+  <aside>Aside</aside>
+  <footer>Footer</footer>
+</body>
+</html>

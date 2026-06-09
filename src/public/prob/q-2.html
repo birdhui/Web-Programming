@@ -1,0 +1,37 @@
+<!--
+Form + JavaScript
+다음 조건을 만족하는 웹 페이지를 작성하시오.
+이름과 이메일을 입력받는 폼(form)을 만든다.
+
+제출 버튼을 누르면, 입력한 이름과 이메일을 alert()로 출력한다.
+
+이메일 입력창은 비어 있으면 제출 시 경고(alert)를 띄운다.
+-->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>폼 예제</title>
+  <script>
+    function checkForm() {
+      var name = document.getElementById("name").value;
+      var email = document.getElementById("email").value;
+
+      if (email === "") {
+        alert("이메일을 입력하세요!");
+        return false;
+      }
+
+      alert("이름: " + name + "\n이메일: " + email);
+      return false; // 실제 전송 방지 (시험용)
+    }
+  </script>
+</head>
+<body>
+  <h3>회원가입 폼</h3>
+  <form onsubmit="return checkForm();">
+    이름: <input type="text" id="name"><br>
+    이메일: <input type="text" id="email"><br>
+    <input type="submit" value="제출">
+  </form>
+</body>
+</html>

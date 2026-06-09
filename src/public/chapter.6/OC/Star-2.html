@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>오른쪽 정렬 별</title>
+  <script>
+    function printRightAlignStar(num) {
+      let n = parseInt(num);
+      if (isNaN(n)) {
+        document.getElementById("output").innerText = "입력 오류입니다.";
+        return;
+      }
+
+      let result = "";
+      for (let i = 1; i <= n; i++) {
+        // 공백 + 별
+        result += " ".repeat(n - i) + "*".repeat(i) + "\n";
+      }
+
+      document.getElementById("output").innerText = result;
+    }
+  </script>
+</head>
+<body>
+  <h3>오른쪽 정렬 별 출력</h3>
+  <hr>
+  <pre id="output"></pre>
+  <script>
+    let num = prompt("정수를 입력하세요", "4");
+    printRightAlignStar(num);
+  </script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <title>setInterval()로 텍스트 회전</title>
+  
+</head>
+<body>
+  <h3>텍스트가 자동 회전하며, 마우스로 클릭하면 중단합니다.</h3>
+  <hr/>
+  <div>
+    <span id="div" style="background-color: yellowgreen;">
+      자동 회전하는 텍스트 입니다.
+    </span>
+  </div>
+  <script>
+    let div = document.getElementById("div");
+    let timerID = setInterval("doRotate()", 100); // 200밀리초 주기로 doRotate() 호출
+
+    div.onclick = function (e) { // 마우스 클릭 이벤트 리스너
+      clearInterval(timerID);    // 타이머 해제, 문자열 회전 중단단
+    }
+
+    function doRotate() {
+      let str = div.innerHTML;
+      let firstChar = str.substr(0, 1);
+      let remains = str.substr(1, str.length-1);
+      str = remains + firstChar;
+      div.innerHTML = str;
+    }
+  </script>
+</body>
+
+</html>

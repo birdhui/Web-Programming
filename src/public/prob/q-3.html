@@ -1,0 +1,35 @@
+<!--
+JavaScript 객체 생성 및 출력
+다음과 같은 정보를 가지는 객체 student를 JavaScript로 생성하시오.
+이름: "홍길동"
+
+학번: "202312345"
+
+학과: "소프트웨어공학"
+
+객체의 정보를 출력하는 메소드 printInfo()를 정의하고,
+페이지 로딩 시 자동 실행되게 하시오.
+-->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>객체 출력</title>
+  <script>
+    var student = {
+      name: "홍길동",
+      id: "202312345",
+      major: "소프트웨어공학",
+      printInfo: function() {
+        alert("이름: " + this.name + "\n학번: " + this.id + "\n학과: " + this.major);
+      }
+    };
+
+    window.onload = function() {
+      student.printInfo();
+    };
+  </script>
+</head>
+<body>
+  <h3>학생 정보</h3>
+</body>
+</html>

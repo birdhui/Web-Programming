@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>시맨틱 박스</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+    }
+    header, footer {
+      background: #6c5ce7;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+    nav, aside, main {
+      padding: 20px;
+      border-radius: 10px;
+      margin: 10px;
+      height: 300px;
+      box-sizing: border-box;
+    }
+    nav {
+      background: #fdcb6e;
+      float: left;
+      width: 20%;
+    }
+    main {
+      background: #81ecec;
+      float: left; /* ← float center 대신 left로 수정 */
+      width: 55%;
+    }
+    aside {
+      background: #fab1a0;
+      float: left; /* ← float right도 가능하나 여기선 left로 통일 */
+      width: 20%;
+    }
+    footer {
+      clear: both;
+    }
+  </style>
+</head>
+<body>
+  <header><h2>Header</h2></header>
+  <nav>Navigation</nav>
+  <main>Main Content</main>
+  <aside>Aside</aside>
+  <footer><p>Footer © 2025</p></footer>
+</body>
+</html>

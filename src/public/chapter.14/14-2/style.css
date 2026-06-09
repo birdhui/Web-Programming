@@ -1,0 +1,87 @@
+body {
+    margin: 0;
+    font-family: '맑은 고딕', sans-serif;
+    background: #f8f8f8;
+}
+.container {
+    display: flex;
+    margin: 20px;
+}
+.sidebar {
+    background: #336633;
+    color: #fff;
+    padding: 20px;
+    width: 180px;
+    min-width: 180px;
+    height: 340px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+.sidebar button {
+    width: 100%;
+    margin-bottom: 15px;
+    padding: 10px;
+    font-size: 16px;
+}
+.main {
+    background: #c7f59f;
+    margin-left: 10px;
+    padding: 20px;
+    border-radius: 6px;
+    flex: 1;
+    min-width: 650px;
+    position: relative;
+}
+h1 {
+    text-align: center;
+    background: #336633;
+    color: #fff;
+    margin: 0 0 18px 0;
+    padding: 8px 0;
+    border-radius: 4px;
+    font-size: 24px;
+}
+#gameBoard {
+    display: grid;
+    grid-template-columns: repeat(6, 56px);
+    grid-template-rows: repeat(4, 56px);
+    gap: 18px;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+.egg {
+    width: 56px;
+    height: 56px;
+    background: url('../../../img/egg.gif') no-repeat center/cover;
+    border: none;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: box-shadow 0.2s;
+    position: relative;
+}
+.egg.revealed {
+    background: url('../../../img/dog.gif') no-repeat center/cover;
+}
+.egg.fail {
+    box-shadow: 0 0 0 3px red inset;
+}
+.egg.success {
+    box-shadow: 0 0 0 3px #3fa43e inset;
+}
+#gameOver {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 48px;
+    color: red;
+    font-weight: bold;
+    background: rgba(255,255,255,0.7);
+    padding: 20px 50px;
+    border-radius: 10px;
+    z-index: 10;
+    text-align: center;
+}
+.hidden {
+    display: none;
+}

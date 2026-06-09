@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>별 피라미드 출력</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      background-color: #fefefe;
+    }
+
+    form {
+      background: #e0f7fa;
+      padding: 20px;
+      display: inline-block;
+      border-radius: 10px;
+      margin-top: 30px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .star-line {
+      font-size: 24px;
+      transition: 0.3s;
+      margin: 5px 0;
+    }
+
+    .star-line:hover {
+      color: crimson;
+      transform: scale(1.2);
+    }
+
+    #output {
+      margin-top: 30px;
+    }
+
+    .alert {
+      color: red;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h2>별 피라미드 출력기</h2>
+  <form onsubmit="printStars(event)">
+    개수: <input type="number" id="count" min="1" required><br><br>
+    별 문자 선택:
+    <select id="symbol">
+      <option value="★">★</option>
+      <option value="☆">☆</option>
+      <option value="*">*</option>
+      <option value="#">#</option>
+    </select><br><br>
+    색상 선택: <input type="color" id="color" value="#000000"><br><br>
+    <input type="submit" value="출력">
+  </form>
+
+  <div id="output"></div>
+
+  <script>
+    function printStars(event) {
+      event.preventDefault();
+
+      const count = parseInt(document.getElementById("count").value);
+      const symbol = document.getElementById("symbol").value;
+      const color = document.getElementById("color").value;
+      const output = document.getElementById("output");
+
+      output.innerHTML = "";
+
+      // 조건 메시지
+      if (count >= 10) {
+        const alertMsg = document.createElement("div");
+        alertMsg.className = "alert";
+        alertMsg.textContent = "많은 별!";
+        output.appendChild(alertMsg);
+      }
+
+      // 별 피라미드 출력
+      for (let i = 1; i <= count; i++) {
+        const line = document.createElement("div");
+        line.className = "star-line";
+        line.style.color = color;
+        line.textContent = symbol.repeat(i);
+        output.appendChild(line);
+      }
+    }
+  </script>
+</body>
+</html>

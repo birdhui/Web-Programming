@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>역삼각형 별</title>
+  <script>
+    function printReverseStar(num) {
+      let n = parseInt(num);
+      if (isNaN(n)) {
+        document.write("입력 오류입니다.");
+        return;
+      }
+      for (let i = n; i > 0; i--) {
+        for (let j = 0; j < i; j++) {
+          document.write("*");
+        }
+        document.write("<br>");
+      }
+    }
+  </script>
+</head>
+<body>
+  <h3>역삼각형 별 문자 출력</h3>
+  <hr>
+  <script>
+    let num = prompt("정수를 입력하세요", "5");
+    printReverseStar(num);
+  </script>
+</body>
+</html>

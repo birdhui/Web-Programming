@@ -1,0 +1,48 @@
+<!--
+문제 2. “다크모드 전환” – 버튼 클릭으로 CSS 동적 변경
+문제:
+
+기본 테마는 밝은 배경, 어두운 글씨
+
+버튼을 누르면 다크모드(어두운 배경, 밝은 글씨)로 변경
+
+버튼 누를 때마다 라이트/다크 모드가 토글됨
+
+CSS 클래스 이용해서 배경/글씨 변경
+-->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>다크모드 토글</title>
+  <style>
+    body {
+      transition: 0.3s;
+      background-color: white;
+      color: black;
+      text-align: center;
+      font-family: sans-serif;
+      padding: 50px;
+    }
+    .dark-mode {
+      background-color: #121212;
+      color: white;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      background: slateblue;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>테마 설정</h1>
+  <button id="toggleBtn" onclick="toggleTheme()">다크모드 전환</button>
+
+  <script src="../../js/q-12.js"></script>
+</body>
+</html>
